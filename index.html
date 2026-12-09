@@ -112,16 +112,51 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ai{white-space:pre-wrap;background:var(--soft);border:1px dashed var(--teal);border-radius:8px;padding:12px 14px;font-size:15px}
 @media(max-width:600px){.map{grid-template-columns:minmax(0,1fr)}.segs{height:26px}.top .row{align-items:flex-start}.dl b{font-size:24px}.card{padding:14px}}
 @media(prefers-reduced-motion:no-preference){.seg i,.bar i{transition:width .4s ease}}
+
+/* layout v2: compact band, sidebar on wide screens */
+.top{padding:16px max(3vw,16px)}
+.top .row{max-width:1400px;align-items:center;gap:14px 28px}
+.top .ttl{flex:1 1 380px}
+.top h1{font-size:clamp(24px,2.6vw,32px)}
+.top p{font-size:14px;margin-top:4px}
+.dl{gap:10px}
+.dl div{display:flex;align-items:center;gap:10px;background:#ffffff14;border:1px solid #ffffff30;border-radius:10px;padding:8px 14px}
+.dl b{font-size:26px}
+.dl span{font-size:13px;line-height:1.25;opacity:1}.dl small{display:block;opacity:.75;font-size:12px}
+.wrap{max-width:1400px;margin:0 auto}
+.side{display:none}
+@media(min-width:1000px){
+ .topnav{display:none}
+ .wrap{display:grid;grid-template-columns:270px minmax(0,1fr);gap:0}
+ .side{display:block;position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;padding:22px 12px 40px max(1.5vw,12px);border-right:1px solid var(--rule);font-size:14px;scrollbar-width:thin}
+ .side a{display:flex;align-items:baseline;gap:8px;padding:7px 10px;border-radius:7px;text-decoration:none;color:var(--ink);font-weight:500;line-height:1.3}
+ .side a:hover{background:var(--soft)}
+ .side a.on{background:var(--soft);color:var(--teal);box-shadow:inset 3px 0 0 var(--teal)}
+ .side a .t{flex:1}
+ .side a i{font-style:normal;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+ .side a i.done{color:var(--teal);font-weight:600}
+ .side .grp{margin:14px 0 2px;padding:0 10px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+ .side .par{display:flex;align-items:baseline;gap:8px;padding:7px 10px;font-weight:600;line-height:1.3}.side .par i{font-style:normal;font-size:12px;color:var(--mut)}
+ .side .kids{margin:0 0 4px 16px;border-left:1px solid var(--rule);padding-left:4px}
+ .side .kids a{font-weight:400;font-size:13.5px}
+ .side .kids small{display:block;font-size:11.5px;color:var(--mut)}
+ .side .nm{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .side hr{border:0;border-top:1px solid var(--rule);margin:12px 10px}
+ main{margin:0;max-width:none;padding:30px max(3vw,24px) 80px}
+}
+@media(max-width:1299px){.top .long{display:none}}
+@media(max-width:600px){.top{padding:12px 16px}.dl{width:100%}.dl div{flex:1;padding:6px 10px}.dl b{font-size:22px}.me{width:100%}.me select{flex:1}.dl small{display:none}.acts button.ghost{padding:8px 6px}.top h1{font-size:22px}}
 </style>
 </head>
 <body>
 <header class="top"><div class="row">
-<div><h1>ReSTORE application workspace</h1><p>Erasmus+ KA220-HED · Call 2027 Round 1 · Rehabilitation for Survivors Through Organized Response in Emergencies</p></div>
-<div class="dl"><div><b id="d1">–</b><span>days to partner input (31 Jan 2027)</span></div><div><b id="d2">–</b><span>days to EU deadline (9 Mar 2027, 12:00 Brussels)</span></div></div>
+<div class="ttl"><h1>ReSTORE application workspace</h1><p>Erasmus+ KA220-HED · Call 2027 Round 1<span class="long"> · Rehabilitation for Survivors Through Organized Response in Emergencies</span></p></div>
+<div class="dl"><div><b id="d1">–</b><span>days to partner input<small>31 Jan 2027</small></span></div><div><b id="d2">–</b><span>days to EU deadline<small>9 Mar 2027, 12:00 Brussels</small></span></div></div>
 <div class="me"><label for="meorg">Writing for</label><select id="meorg"></select></div>
 </div></header>
-<nav><div class="scroll" id="nav"></div><div class="sub" id="subnav" hidden><div class="scroll"></div></div></nav>
-<main id="view"><p>Loading the workspace…</p></main>
+<nav class="topnav"><div class="scroll" id="nav"></div><div class="sub" id="subnav" hidden><div class="scroll"></div></div></nav>
+<div class="wrap"><aside class="side" id="side" aria-label="Sections"></aside>
+<main id="view"><p>Loading the workspace…</p></main></div>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
@@ -287,6 +322,17 @@ function nav(v){const G=[{k:'org',test:id=>id.startsWith('org-'),label:'Partners
  const sub=$('#subnav');sub.hidden=!cg;const box=sub.querySelector('.scroll');
  if(cg&&cg.k==='org')box.innerHTML='<span>Partner information:</span>'+P.map(p=>{const st=stats(FIELDS.filter(x=>x.sec==='org-'+p.id));return `<a href="#org-${p.id}" class="${'org-'+p.id===v?'on':''}">${esc(pn(p.id))}${p.id===myOrg?' (you)':''}<i>${st.ap}/${st.n}</i></a>`}).join('');
  if(cg&&cg.k==='wp')box.innerHTML='<span>Work packages:</span>'+S.filter(s=>/^wp\d$/.test(s.id)).map(s=>{const fs=FIELDS.filter(x=>x.sec===s.id);const st=stats(fs);const lead=s.id==='wp1'||s.id==='wp2'?'scml':(fs.find(x=>x.owner!=='scml')||{}).owner||'scml';const t=secTitle(s);const short=t.length>32?t.slice(0,30).trim()+'…':t;return `<a href="#${s.id}" class="${s.id===v?'on':''}" title="${esc(t)} · lead: ${esc(pn(lead))}">${esc(short)} <span class="lead">${lead===myOrg?'you lead':esc(P.find(p=>p.id===lead)?.short||pn(lead))}</span><i>${st.ap}/${st.n}</i></a>`}).join('');
+ const side=$('#side');if(side){const cnt=fs=>{const st=stats(fs);return `<i class="${st.n&&st.ap===st.n?'done':''}">${st.ap}/${st.n}</i>`};const secF=id=>FIELDS.filter(x=>x.sec===id);
+ const L=(id,t,extra='')=>`<a href="#${id}" class="${id===v?'on':''}"${id===v?' aria-current="page"':''}><span class="t">${t}</span>${extra}</a>`;let h='';let gs=new Set();
+ for(const x of VIEWS){const g=gOf(x.id);
+  if(g){if(gs.has(g.k))continue;gs.add(g.k);const allF=FIELDS.filter(f=>g.test(f.sec));h+=`<div class="par${cg===g?' open':''}"><span class="t">${g.label}</span>${cnt(allF)}</div><div class="kids">`;
+   if(g.k==='org')h+=P.map(p=>L('org-'+p.id,esc(pn(p.id))+(p.id===myOrg?' <small>your organisation</small>':''),cnt(secF('org-'+p.id)))).join('');
+   else h+=S.filter(s=>/^wp\d$/.test(s.id)).map(s=>{const fs=secF(s.id);const lead=(fs.find(f=>f.owner!=='scml')||{}).owner||'scml';const t=secTitle(s);const nm=t.replace(/^WP\d:\s*/,'');return L(s.id,`<span class="nm" title="${esc(t)}"><b>${s.id.toUpperCase()}</b> ${esc(nm)}</span><small>Lead: ${lead===myOrg?'you':esc(P.find(p=>p.id===lead)?.short||pn(lead))}</small>`,cnt(fs))}).join('');
+   h+='</div>';continue}
+  if(x.id==='context')h+='<div class="grp">Application form</div>';
+  if(x.id==='export')h+='<div class="grp">Tools</div>';
+  const fs=secF(x.id);h+=L(x.id,esc(x.title),fs.length?cnt(fs):'')}
+ side.innerHTML=h;side.querySelector('a.on')?.scrollIntoView({block:'nearest'})}
  $('#nav .on')?.scrollIntoView({block:'nearest',inline:'nearest'});$('#subnav .on')?.scrollIntoView({block:'nearest',inline:'nearest'})}
 const view=()=>{const h=location.hash.slice(1);return VIEWS.some(v=>v.id===h)?h:'overview'};
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
