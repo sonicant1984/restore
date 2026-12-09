@@ -43,6 +43,7 @@ nav a.on{color:var(--ink);border-color:var(--teal)}
 nav .sub{background:var(--soft);border-top:1px solid var(--rule)}
 nav .sub .scroll a{padding:9px 10px;font-size:13px}
 nav .sub .scroll span{flex:none;align-self:center;font-size:13px;color:var(--mut);padding-right:6px}
+nav .sub .scroll .lead{font-size:11px;color:var(--mut);margin-left:4px;padding:0}
 nav .sub i{font-style:normal;margin-left:6px;color:var(--mut);font-variant-numeric:tabular-nums}
 main{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 80px}
 .note{background:var(--soft);border:1px solid var(--rule);border-radius:10px;padding:12px 16px;font-size:15px;margin:0 0 20px}
@@ -277,12 +278,15 @@ meSel.disabled=true;
 
 /* ---------- nav & routing ---------- */
 const VIEWS=[{id:'overview',title:'Overview'},{id:'mine',title:'My tasks'},...S.map(s=>({id:s.id,title:s.title})),{id:'people',title:'People and account'}];
-function nav(v){const isOrg=v.startsWith('org-');const top=[];let added=false;
- for(const x of VIEWS){if(x.id.startsWith('org-')){if(!added){added=true;top.push(`<a href="#org-${isOrg?v.slice(4):(myOrg||'scml')}" class="${isOrg?'on':''}" aria-haspopup="true" aria-expanded="${isOrg}">Partners ▾</a>`)}continue}
+function nav(v){const G=[{k:'org',test:id=>id.startsWith('org-'),label:'Partners'},{k:'wp',test:id=>/^wp\d$/.test(id),label:'Work packages'}];
+ const gOf=id=>G.find(g=>g.test(id));const cg=gOf(v);const top=[];const seen=new Set();
+ const ownWp=()=>{const w=S.find(s=>/^wp\d$/.test(s.id)&&s.items.some(i=>i.t==='f'&&i.owner===myOrg&&myOrg!=='scml'));return w?w.id:'wp1'};
+ for(const x of VIEWS){const g=gOf(x.id);if(g){if(!seen.has(g.k)){seen.add(g.k);const on=cg===g;const href=on?v:g.k==='org'?'org-'+(myOrg||'scml'):ownWp();top.push(`<a href="#${href}" class="${on?'on':''}" aria-haspopup="true" aria-expanded="${on}">${g.label} ▾</a>`)}continue}
   top.push(`<a href="#${x.id}" class="${x.id===v?'on':''}">${esc(x.title)}</a>`)}
  $('#nav').innerHTML=top.join('');
- const sub=$('#subnav');sub.hidden=!isOrg;
- if(isOrg)sub.querySelector('.scroll').innerHTML='<span>Partner information:</span>'+P.map(p=>{const st=stats(FIELDS.filter(x=>x.sec==='org-'+p.id));return `<a href="#org-${p.id}" class="${'org-'+p.id===v?'on':''}">${esc(pn(p.id))}${p.id===myOrg?' (you)':''}<i>${st.ap}/${st.n}</i></a>`}).join('');
+ const sub=$('#subnav');sub.hidden=!cg;const box=sub.querySelector('.scroll');
+ if(cg&&cg.k==='org')box.innerHTML='<span>Partner information:</span>'+P.map(p=>{const st=stats(FIELDS.filter(x=>x.sec==='org-'+p.id));return `<a href="#org-${p.id}" class="${'org-'+p.id===v?'on':''}">${esc(pn(p.id))}${p.id===myOrg?' (you)':''}<i>${st.ap}/${st.n}</i></a>`}).join('');
+ if(cg&&cg.k==='wp')box.innerHTML='<span>Work packages:</span>'+S.filter(s=>/^wp\d$/.test(s.id)).map(s=>{const fs=FIELDS.filter(x=>x.sec===s.id);const st=stats(fs);const lead=s.id==='wp1'||s.id==='wp2'?'scml':(fs.find(x=>x.owner!=='scml')||{}).owner||'scml';const t=secTitle(s);const short=t.length>32?t.slice(0,30).trim()+'…':t;return `<a href="#${s.id}" class="${s.id===v?'on':''}" title="${esc(t)} · lead: ${esc(pn(lead))}">${esc(short)} <span class="lead">${lead===myOrg?'you lead':esc(P.find(p=>p.id===lead)?.short||pn(lead))}</span><i>${st.ap}/${st.n}</i></a>`}).join('');
  $('#nav .on')?.scrollIntoView({block:'nearest',inline:'nearest'});$('#subnav .on')?.scrollIntoView({block:'nearest',inline:'nearest'})}
 const view=()=>{const h=location.hash.slice(1);return VIEWS.some(v=>v.id===h)?h:'overview'};
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
