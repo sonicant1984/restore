@@ -15,9 +15,8 @@ A shared writing space for the ReSTORE Erasmus+ KA220-HED 2027 application. Each
    - Save the database password somewhere safe. You don't need it for this setup.
 2. Open **SQL Editor**, then **New query**. Paste all of `setup.sql` and press **Run**.
 3. Open a second **New query**. Open `seed-content-CONFIDENTIAL.sql` in Notepad, select everything (Ctrl+A), copy, paste it into the query and press **Run**.
-4. Go to **Authentication → Sign In / Providers → Email**. Keep Email enabled, switch **Confirm email** off and save.
-   - Why: without your own email server, Supabase only sends emails to your own team.
-   - What replaces it: nobody can see anything until ESSAlcoitão approves them on the People page.
+4. Go to **Authentication → Sign In / Providers**. Switch **Allow new users to sign up** off and save.
+   - Why: only the coordinator creates logins, so nobody else can register.
 5. Press **Connect**, or go to **Project Settings → API Keys**. Copy:
    - the **Project URL**;
    - the **publishable key**, which starts with `sb_publishable_`, or the legacy **anon public** key.
@@ -41,24 +40,26 @@ A shared writing space for the ReSTORE Erasmus+ KA220-HED 2027 application. Each
 1. In Supabase go to **Authentication → URL Configuration**.
 2. Set **Site URL** to the GitHub Pages address and save.
 
-### 4. First sign-in and making yourself reviewer
-1. Open the site. Type your email and a password of at least 8 characters, then press **Create account**.
-2. Press **Sign in**. Fill in your name, choose ESSAlcoitão, and press **Request access**.
-3. In Supabase **SQL Editor** run the following, with your own email:
+### 4. Your own login, as the first reviewer
+1. In Supabase **SQL Editor**, run the following with your own email and name:
 
    ```sql
-   update public.members set approved = true, role = 'reviewer' where email = 'your.email@essa.scml.pt';
+   insert into public.invites (email, name, org, role) values ('your.email@essa.scml.pt', 'Your Name', 'scml', 'reviewer');
    ```
 
-4. Reload the site. You are now a reviewer.
+2. Go to **Authentication → Users → Add user → Create new user**. Enter the same email and a password, tick **Auto Confirm User**, and create the user.
+3. Open the site and sign in. You are now a reviewer.
 
-### 5. Invite the partners
-1. Send the site link to each partner contact.
-2. They create an account and request access for their organisation.
-3. You approve them on the **People** page. You can also make Ana a reviewer there.
+### 5. Adding each team member (you choose the passwords)
+1. On the site, open **People and account**. Under **Add a person**, enter their name, email, organisation and role, and press **Add person**.
+2. In Supabase, go to **Authentication → Users → Add user → Create new user**. Use the same email and a password you choose, and tick **Auto Confirm User**.
+3. Send them the site link, their email and their password. When they first sign in they are linked to their organisation automatically.
+4. Everyone can change their own password under **People and account**.
+5. To pause someone, set their access to **Paused** on the same page.
+6. To reset a forgotten password: in Supabase **Authentication → Users**, delete that user, then create them again with the same email and a new password. Their answers and their organisation are kept.
 
 ## Who can do what (enforced by the database)
-- **Before approval:** nobody sees anything.
+- **Not added on the People page, or paused:** sees nothing.
 - **Approved partners:** read everything and comment anywhere. They edit only:
   - their organisation's answers, contacts and organisation type;
   - the work packages they lead: HVL WP3, Metropolia WP4 and Bochum WP5;
@@ -68,4 +69,4 @@ A shared writing space for the ReSTORE Erasmus+ KA220-HED 2027 application. Each
 
 ## Not in this version
 - **"Improve with Claude":** this button needs an Anthropic API key held on a server. It could be added later as a Supabase Edge Function.
-- **Password reset emails:** these need your own email sender, for example a free Brevo account under **Authentication → Emails → SMTP**. Until then, a reviewer can delete the user in Supabase under **Authentication → Users**, and the person signs up again.
+- **"Forgot password" emails:** these need your own email sender, for example a free Brevo account under **Authentication → Emails → SMTP**. Until then, the coordinator sets new passwords in Supabase.

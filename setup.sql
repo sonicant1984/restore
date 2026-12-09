@@ -19,6 +19,16 @@ create table if not exists public.kv (
   updated_by uuid default auth.uid(),
   primary key (col, id)
 );
+-- People the coordinator has added; linked to their login at first sign-in.
+create table if not exists public.invites (
+  email text primary key,
+  name text,
+  org text check (org in ('scml','metropolia','hvl','bochum','newp')),
+  role text not null default 'partner' check (role in ('partner','reviewer')),
+  created_at timestamptz not null default now()
+);
+alter table public.invites enable row level security;
+
 create index if not exists kv_fid on public.kv (col, (data->>'fid'));
 
 alter table public.members enable row level security;
@@ -70,14 +80,29 @@ create policy kv_insert on public.kv for insert to authenticated with check (can
 create policy kv_update on public.kv for update to authenticated using (can_write(col, id, data, false)) with check (can_write(col, id, data, true));
 create policy kv_delete on public.kv for delete to authenticated using (is_reviewer());
 
+-- Called by the page at sign-in: links the login to the person the coordinator added.
+create or replace function public.claim_invite() returns void
+language sql security definer set search_path = public as $$
+  insert into members (user_id, email, name, org, role, approved)
+  select auth.uid(), i.email, i.name, i.org, i.role, true
+  from invites i where lower(i.email) = lower(auth.jwt() ->> 'email')
+  on conflict (user_id) do nothing $$;
+revoke execute on function public.claim_invite() from public, anon;
+grant execute on function public.claim_invite() to authenticated;
+
+drop policy if exists inv_admin on public.invites;
+create policy inv_admin on public.invites for all to authenticated using (is_reviewer()) with check (is_reviewer());
+
 drop policy if exists m_read on public.members;
 drop policy if exists m_join on public.members;
 drop policy if exists m_admin on public.members;
 create policy m_read on public.members for select to authenticated using (user_id = auth.uid() or is_member());
-create policy m_join on public.members for insert to authenticated with check (user_id = auth.uid() and approved = false and role = 'partner');
 create policy m_admin on public.members for update to authenticated using (is_reviewer()) with check (is_reviewer());
 
 -- Live updates between partners.
 do $$ begin
   alter publication supabase_realtime add table public.kv;
 exception when duplicate_object then null; end $$;
+
+-- First reviewer: replace the email with yours and run once (before or after creating your login).
+-- insert into public.invites (email, name, org, role) values ('your.email@essa.scml.pt', 'Your Name', 'scml', 'reviewer');
