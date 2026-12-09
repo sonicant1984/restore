@@ -14,7 +14,7 @@ A shared writing space for the ReSTORE Erasmus+ KA220-HED 2027 application. Each
    - Region: an EU region, such as Frankfurt or Ireland.
    - Save the database password somewhere safe. You don't need it for this setup.
 2. Open **SQL Editor**, then **New query**. Paste all of `setup.sql` and press **Run**.
-3. Open a second **New query**. Open `seed-content-CONFIDENTIAL.sql` in Notepad, select everything (Ctrl+A), copy, paste it into the query and press **Run**.
+3. Open a second **New query**. Open `seed-content-CONFIDENTIAL.sql` from the Website folder on your PC (it is not in GitHub) in Notepad. Select everything (Ctrl+A), copy, paste it into the query and press **Run**.
 4. Go to **Authentication → Sign In / Providers**. Switch **Allow new users to sign up** off and save.
    - Why: only the coordinator creates logins, so nobody else can register.
 5. Press **Connect**, or go to **Project Settings → API Keys**. Copy:
@@ -22,19 +22,15 @@ A shared writing space for the ReSTORE Erasmus+ KA220-HED 2027 application. Each
    - the **publishable key**, which starts with `sb_publishable_`, or the legacy **anon public** key.
 
    Never copy the *secret* or *service_role* key.
-6. Open `config.js` in Notepad. Replace the two `YOUR-…` values and save.
 
-### 2. GitHub Pages (about 10 minutes)
-1. On https://github.com press **New repository**.
-   - Name: `restore`.
-   - Visibility: **Public**. The free plan needs a public repository for Pages, and the code holds no proposal text.
-   - Tick **Add a README**.
-2. Press **Add file → Upload files**. Drag in `index.html`, `config.js`, `setup.sql` and `README.md`, then press **Commit changes**.
-3. Go to **Settings → Pages**.
+### 2. GitHub Pages (about 5 minutes)
+The repository https://github.com/sonicant1984/restore already exists and holds all the site files. It is public, which the free plan needs for Pages; the code holds no proposal text.
+1. In the repository, open `config.js` and press the pencil icon (**Edit**). Replace the two `YOUR-…` values with the Project URL and publishable key from step 1, then press **Commit changes**.
+2. Go to **Settings → Pages**.
    - Source: **Deploy from a branch**.
    - Branch: `main`, folder `/ (root)`.
    - Press **Save**.
-4. After one or two minutes the site is live at `https://sonicant1984.github.io/restore/`.
+3. After one or two minutes the site is live at https://sonicant1984.github.io/restore/.
 
 ### 3. Connect the two
 1. In Supabase go to **Authentication → URL Configuration**.
@@ -57,6 +53,12 @@ A shared writing space for the ReSTORE Erasmus+ KA220-HED 2027 application. Each
 4. Everyone can change their own password under **People and account**.
 5. To pause someone, set their access to **Paused** on the same page.
 6. To reset a forgotten password: in Supabase **Authentication → Users**, delete that user, then create them again with the same email and a new password. Their answers and their organisation are kept.
+
+## Finding your way around the site
+- **On a computer:** a sidebar on the left lists every section. **Partners** (one page per organisation, form section 4) and **Work packages** (WP1 to WP5, with the lead partner of each) are always open beneath it. Every entry shows how many of its answers are approved.
+- **On a phone:** the menu runs along the top. **Partners ▾** and **Work packages ▾** open a second row with the individual pages.
+- **Main pages:** Overview, My tasks, Context, Partners, Relevance, Partnership, Work packages, Impact, Summary, Budget, Export, and People and account.
+- **Header:** days left to the partner input date (31 January 2027) and to the EU deadline (9 March 2027, 12:00 Brussels), plus the organisation you are writing for.
 
 ## Who can do what (enforced by the database)
 - **Not added on the People page, or paused:** sees nothing.
