@@ -99,6 +99,13 @@ drop policy if exists m_admin on public.members;
 create policy m_read on public.members for select to authenticated using (user_id = auth.uid() or is_member());
 create policy m_admin on public.members for update to authenticated using (is_reviewer()) with check (is_reviewer());
 
+-- New Supabase projects no longer grant table access to signed-in users automatically.
+-- Row-level security above still decides who sees and changes what.
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.kv to authenticated;
+grant select, insert, update, delete on public.invites to authenticated;
+grant select, update on public.members to authenticated;
+
 -- Live updates between partners.
 do $$ begin
   alter publication supabase_realtime add table public.kv;
