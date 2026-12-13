@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem('restore:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 /* VOICE work: a calm, exact grant-writing desk for a consortium
    LOOK v3 minimalist: one typeface (Inter), white canvas, hairline rules, a quiet off-white rail,
@@ -181,6 +182,34 @@ details>summary.saved{cursor:pointer}
  .pv-doc tr{break-inside:avoid}
 }
 @media(prefers-reduced-motion:no-preference){.seg i,.bar i{transition:width .4s ease}}
+/* overview v2 */
+.atts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin:4px 0 8px}
+.att{border:1px solid var(--rule);border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);transition:border-color .15s}
+.att:hover{border-color:var(--rule2)}.att b{font-size:clamp(22px,2.2vw,28px);font-weight:600;letter-spacing:-.025em;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--faint)}.att span{font-size:12.5px;color:var(--mut)}
+.att.amb{box-shadow:inset 3px 0 0 var(--amb)}.att.cla{box-shadow:inset 3px 0 0 var(--cla)}.att.ink{box-shadow:inset 3px 0 0 var(--teal)}.att.amb b,.att.cla b,.att.ink b{color:var(--ink)}
+.mine-line{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;border:1px solid var(--rule);border-radius:12px;padding:14px 18px;text-decoration:none;color:var(--mut);font-size:14px;box-shadow:inset 3px 0 0 var(--teal);margin:4px 0 8px}
+.mine-line b{color:var(--ink);font-weight:600}.mine-line em{color:var(--cla);font-style:normal;font-weight:500}.mine-line .go{margin-left:auto;color:var(--teal);font-weight:500}
+.prog .pr{display:grid;grid-template-columns:minmax(120px,170px) minmax(80px,1fr) 250px 100px 84px;gap:6px 18px;align-items:center;padding:11px 0;border-bottom:1px solid var(--rule);font-size:13.5px}
+.prog.rv .pr{grid-template-columns:minmax(120px,170px) minmax(80px,1fr) 250px 100px 84px 86px}
+.pr .rm{text-align:right;white-space:nowrap}.pr .rm .saved{font-size:12px;color:var(--faint)}
+.ready a{text-decoration:none}.ready a:hover{text-decoration:underline}
+.prog .pr.me{box-shadow:inset 3px 0 0 var(--teal);padding-left:12px}
+.pr .pn{font-weight:500;text-decoration:none}.pr .pn small{color:var(--faint);font-weight:400}
+.pb{display:flex;height:8px;background:var(--soft);border-radius:4px;overflow:hidden}.pb i{display:block;height:100%}
+.pb .a{background:var(--teal)}.pb .s{background:var(--amb)}.pb .c{background:var(--cla)}.pb .d{background:var(--dr)}
+.pr .nums{display:flex;gap:12px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}.pr .nums b{color:var(--ink);font-weight:600}
+.pr .la{color:var(--faint);font-size:12.5px;white-space:nowrap}
+.pace{font-size:12.5px;font-weight:500;white-space:nowrap}.pace.ok,.pace.done{color:var(--teal)}.pace.behind{color:var(--amb)}.pace.late{color:var(--cla)}
+.rmd{font-size:12.5px;font-weight:500;text-decoration:none}.rmd:hover{text-decoration:underline}
+.evt{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:13.5px;text-decoration:none;color:var(--mut)}
+.evt b{color:var(--ink);font-weight:600}.evt .q2{color:var(--ink)}.evt small{color:var(--faint);margin-left:4px}.evt time{color:var(--faint);font-size:12px;white-space:nowrap}.evt:hover .q2{color:var(--teal)}
+.ready{list-style:none;margin:0;padding:0;font-size:13.5px}.ready li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--rule)}
+.ready li.ok{color:var(--mut)}.ready li.ok span:first-child{color:var(--teal)}.ready li.no span:first-child{color:var(--amb);font-weight:700}
+h3.sub small{font-weight:400;color:var(--faint);font-size:12.5px;margin-left:6px}
+.about{margin-top:36px;border-top:1px solid var(--rule);padding-top:14px}.about summary{cursor:pointer;color:var(--mut);font-size:14px;font-weight:500}.about[open] summary{margin-bottom:16px}
+.theme{border:0;background:var(--soft);color:var(--mut);width:34px;min-height:34px;padding:0;border-radius:8px;display:grid;place-items:center;flex:none}
+.theme:hover{color:var(--ink)}.theme svg{width:17px;height:17px}
+@media(max-width:760px){.prog .pr,.prog.rv .pr{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.pr .pb{grid-column:1/-1;order:3}.pr .nums{grid-column:1/-1;order:4;flex-wrap:wrap;gap:4px 12px}.pr .la{order:5}.pr .pace{order:2;justify-self:end}.pr .rm{order:6;justify-self:end}.evt{flex-direction:column;gap:2px}}
 /* layout: sidebar on wide screens */
 .wrap{max-width:1400px;margin:0 auto}
 .side{display:none}
@@ -215,7 +244,7 @@ details>summary.saved{cursor:pointer}
 <header class="top"><div class="row">
 <div class="ttl"><div><h1>ReSTORE application workspace</h1><p>Erasmus+ KA220-HED · Call 2027 Round 1<span class="long"> · Rehabilitation for Survivors Through Organized Response in Emergencies</span></p></div></div>
 <div class="dl"><div><b id="d1">–</b><span>days to partner input<small>31 Jan 2027</small></span></div><div><b id="d2">–</b><span>days to EU deadline<small>9 Mar 2027, 12:00 Brussels</small></span></div></div>
-<div class="me"><label for="meorg">Writing for</label><select id="meorg"></select></div>
+<div class="me"><label for="meorg">Writing for</label><select id="meorg"></select><button class="theme" id="theme" type="button" aria-label="Switch to dark layout" title="Switch to dark layout"></button></div>
 </div></header>
 <nav class="topnav"><div class="scroll" id="nav"></div><div class="sub" id="subnav" hidden><div class="scroll"></div></div></nav>
 <div class="wrap"><aside class="side" id="side" aria-label="Sections"></aside>
@@ -380,6 +409,13 @@ meSel.innerHTML='<option value="">Choose…</option>'+P.map(p=>`<option value="$
 meSel.value=myOrg||'';
 meSel.disabled=true;
 
+/* ---------- light / dark switch ---------- */
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const paintTheme=()=>{const b=$('#theme'),d=isDark(),l=d?'Switch to light layout':'Switch to dark layout';b.innerHTML=d?SUN:MOON;b.title=l;b.setAttribute('aria-label',l)};
+$('#theme').onclick=()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('restore:theme',t)}catch(e){}paintTheme()};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paintTheme);paintTheme();
 /* ---------- nav & routing ---------- */
 const VIEWS=[{id:'overview',title:'Overview'},{id:'mine',title:'My tasks'},...S.map(s=>({id:s.id,title:s.title})),{id:'people',title:'People and account'}];
 function nav(v){const G=[{k:'org',test:id=>id.startsWith('org-'),label:'Partners'},{k:'wp',test:id=>/^wp\d$/.test(id),label:'Work packages'}];
@@ -416,19 +452,69 @@ function render(){const v=view();nav(v);cards=new Map();const el=$('#view');
  if(!ME||!ME.approved){gate(el);return}if(v==='overview')el.innerHTML=overview();else if(v==='mine')el.innerHTML=mine();else if(v==='people'){people(el)}else if(v==='preview'&&!reviewer())el.innerHTML='<div class="col"><h2>Preview</h2><p class="intro">The preview of the assembled application is for the ESSAlcoitão reviewers only.</p></div>';else{const s=S.find(x=>x.id===v);el.innerHTML=section(s);bindSection(s)}
  resolveNames([...FD.values()].map(d=>d.by).concat(CM.map(c=>c.by))).then(()=>{for(const [id,c] of cards)updCard(id,c)})}
 function banner(){if(!ready)return'<div class="note">Loading the shared workspace…</div>';return''}
-function overview(){const a=stats(FIELDS);const pct=a.lim?Math.round(a.chars/a.lim*100):0;
+/* overview: what needs doing now, who is on track, what changed, what still blocks submission */
+const PARTNER_START=Date.UTC(2026,11,15),PARTNER_DUE=Date.UTC(2027,0,31,23,59);
+const ago=t=>{if(!t)return'';const m=Math.round((Date.now()-t)/6e4);if(m<1)return'just now';if(m<60)return m+' min ago';const h=Math.round(m/60);if(h<24)return h+' h ago';const d=Math.round(h/24);if(d<31)return d+(d>1?' days':' day')+' ago';return when(t)};
+const shortQ=x=>{const q=x.q.split('?')[0];return q.length>70?q.slice(0,68).trim()+'…':q};
+const secName=x=>{const s=S.find(s=>s.id===x.sec);return s?secTitle(s).replace(/:\s*$/,''):''};
+function lastActivity(org){let t=0;const up=d=>{if(d&&d.byOrg===org&&d.at>t)t=d.at};FD.forEach(up);CM.forEach(up);ACT.forEach(up);CT.forEach(up);DEC.forEach(up);return t}
+function pace(st){if(!st.n)return['',''];const done=(st.sub+st.ap)/st.n;if(st.ap===st.n)return['done','All approved'];if(done>=1)return['ok','All submitted'];
+ const exp=Math.max(0,Math.min(1,(Date.now()-PARTNER_START)/(PARTNER_DUE-PARTNER_START)));if(Date.now()>PARTNER_DUE)return['late','Past 31 Jan'];
+ return done+0.1>=exp?['ok','On track']:['behind','Behind']}
+function remindLink(p,st){const to=MEMBERS.filter(m=>m.org===p.id&&m.approved&&m.role!=='reviewer').map(m=>m.email).filter(Boolean);if(!to.length)return'<span class="saved">No one added</span>';
+ const left=st.n-st.sub-st.ap;const url=location.origin+location.pathname+'#mine';
+ const body=`Dear colleagues,\n\nA quick reminder about the ReSTORE Erasmus+ application. ${pn(p.id)} has ${left} of ${st.n} answers still to submit (${st.w} started, ${st.sub} submitted, ${st.ap} approved). Partner input is due on 31 January 2027.\n\nYour list of answers: ${url}\n\nThank you,\n${ME?.name||''}`;
+ return `<a class="rmd" href="mailto:${to.map(encodeURIComponent).join(',')}?subject=${encodeURIComponent('ReSTORE application: reminder')}&body=${encodeURIComponent(body)}">Remind</a>`}
+function recent(){const ev=[];
+ for(const x of FIELDS){const d=FD.get(x.id);if(!d)continue;
+  if(d.statusAt&&d.statusAt>=(d.at||0)&&d.status&&d.status!=='draft')ev.push({t:d.statusAt,org:d.statusBy,v:{submitted:'submitted',approved:'approved',changes:'asked for changes on'}[d.status]||'updated',x});
+  else if(d.at&&d.text)ev.push({t:d.at,org:d.byOrg,by:d.by,v:'edited',x})}
+ for(const c of CM){const x=FBY[c.fid];if(x&&c.at)ev.push({t:c.at,org:c.byOrg,by:c.by,v:'commented on',x})}
+ ev.sort((a,b)=>b.t-a.t);
+ return ev.slice(0,10).map(e=>{const who=(e.by&&names[e.by]?names[e.by].split(' ')[0]+', ':'')+pn(e.org||'');return `<a class="evt" href="#${e.x.sec}" data-j="${e.x.id}"><span><b>${esc(who)}</b> ${e.v} <span class="q2">${esc(shortQ(e.x))}</span> <small>${esc(secName(e.x))}</small></span><time>${esc(ago(e.t))}</time></a>`}).join('')||'<p class="saved">Nothing yet. Saves, submissions, approvals and comments will appear here.</p>'}
+function readiness(){const ck=[];const add=(ok,text,href)=>ck.push(`<li class="${ok?'ok':'no'}"><span aria-hidden="true">${ok?'✓':'•'}</span><span>${href&&!ok?`<a href="${href}">${text}</a>`:text}</span></li>`);
+ const missD=[['start','start date'],['dur','duration'],['lump','lump sum'],['main','main priority'],['add1','additional priority'],['top1','topics']].filter(([k])=>!dv(k)||(Array.isArray(dv(k))&&!dv(k).length)).map(x=>x[1]);
+ add(!missD.length,missD.length?'Key decisions missing: '+missD.join(', '):'Key decisions set','#context');
+ add(!!dv('levels')?.length,dv('levels')?.length?'Impact levels chosen':'Impact levels not chosen','#impact');
+ add(!!dv('newp_name'),dv('newp_name')?'New partner named: '+dv('newp_name'):'New partner not named yet','#org-newp');
+ const lump=+dv('lump')||0;const all=WP.reduce((a,w)=>a+wpBudget(w.id),0);const pm=wpBudget('wp1');
+ add(lump&&all===lump,!lump?'Budget: choose the lump sum first':all===lump?'Budget fully distributed':'Budget: EUR '+fmt(Math.abs(lump-all))+(all<lump?' not yet distributed':' over the lump sum'),'#budget');
+ add(!lump||pm<=lump*.2,lump?'Project management '+Math.round(pm/lump*1000)/10+'% of the grant'+(pm<=lump*.2?' (within 20%)':', over the 20% cap'):'Project management share: needs the lump sum','#budget');
+ const noAct=WP.slice(1).filter(w=>!((ACT.get(w.id)||{}).rows||[]).length).map(w=>w.id.toUpperCase());
+ add(!noAct.length,noAct.length?'No activities yet in '+noAct.join(', '):'Every work package has activities','#'+(noAct[0]||'wp2').toLowerCase());
+ const vis=FIELDS.filter(visible);let over=0,low=0,miss=0;for(const x of vis){const l=len((FD.get(x.id)||{}).text);if(!l)miss++;else if(l>x.lim)over++;else if(!x.short&&l<x.lim*.9)low++}
+ add(!over,over?over+' answer'+(over>1?'s':'')+' over the character limit':'No answer over the limit','#preview');
+ add(!low,low?low+' answer'+(low>1?'s':'')+' below 90% of the limit':'No answer below 90% of the limit','#preview');
+ add(!miss,miss?miss+' answer'+(miss>1?'s':'')+' not written':'Every answer written','#preview');
+ const ready=ck.filter(c=>c.startsWith('<li class="ok"')).length;
+ return `<h3 class="sub" style="margin-top:0">Ready to submit? <small>${ready} of ${ck.length}</small></h3><ul class="ready">${ck.join('')}</ul>`}
+function overview(){const a=stats(FIELDS);const pct=a.lim?Math.round(a.chars/a.lim*100):0;const rv=reviewer();
  const rows=S.filter(s=>s.items.some(i=>i.t==='f')).map(s=>{const fs=s.items.filter(i=>i.t==='f'&&visible(i));const st=stats(fs);
   return `<a class="lb" href="#${s.id}">${esc(s.title)}<small>${st.ap}/${st.n} approved</small></a><div class="segs">${fs.map(x=>{const d=FD.get(x.id)||{};const p=Math.min(100,len(d.text)/x.lim*100);return `<a class="seg s-${d.status||''}" style="flex:${x.lim} 1 0" href="#${s.id}" data-j="${x.id}" title="${esc(x.q.slice(0,90))} · ${fmt(len(d.text))}/${fmt(x.lim)} · ${ST[d.status||'']}"><i style="width:${p}%"></i></a>`}).join('')}</div>`}).join('');
- const prow=P.map(p=>{const st=stats(FIELDS.filter(x=>x.owner===p.id));return `<tr><td><a href="#org-${p.id}">${esc(pn(p.id))}</a></td><td class="n">${st.w}/${st.n}</td><td class="n">${st.sub}</td><td class="n">${st.ch}</td><td class="n">${st.ap}</td></tr>`}).join('');
- return banner()+`<div class="sec-h"><h2>${a.ap} of ${a.n} answers approved, ${pct}% of the space written</h2></div>
- <div class="kp"><div><b>${fmt(a.chars)}</b><span>characters written of ${fmt(a.lim)}</span></div><div><b>${a.w}</b><span>answers started</span></div><div><b>${a.sub}</b><span>waiting for review</span></div><div><b>${a.ch}</b><span>changes requested</span></div></div>
+ const open=CM.filter(c=>!c.done&&FBY[c.fid]);const vis=FIELDS.filter(visible);const over=vis.filter(x=>len((FD.get(x.id)||{}).text)>x.lim).length;
+ const tile=(n,label,href,tone)=>`<a class="att${n?' '+tone:''}" href="${href}"><b>${n}</b><span>${label}</span></a>`;
+ const attention=rv?`<div class="atts">${tile(a.sub,'waiting for your review','#mine','amb')}${tile(open.length,'open comments','#mine','ink')}${tile(a.ch,'sent back, waiting for partners','#mine','cla')}${tile(over,'over the character limit','#preview','cla')}</div>`:'';
+ const own=myOrg?stats(FIELDS.filter(x=>x.owner===myOrg)):null;
+ const mineLine=!rv&&own?`<a class="mine-line" href="#mine"><b>${esc(pn(myOrg))}</b><span>${own.w} of ${own.n} answers started · ${own.sub} submitted · ${own.ap} approved${own.ch?' · <em>'+own.ch+' need changes</em>':''}</span><span class="go">My tasks →</span></a>`:'';
+ const prow=P.map(p=>{const st=stats(FIELDS.filter(x=>x.owner===p.id));if(!st.n)return'';const w=k=>st.n?(k/st.n*100).toFixed(1):0;const [pk,pl]=pace(st);const la=lastActivity(p.id);
+  return `<div class="pr${p.id===myOrg?' me':''}"><a class="pn" href="#org-${p.id}">${esc(pn(p.id))}${p.id===myOrg?' <small>you</small>':''}</a>
+  <span class="pb" title="${st.ap} approved, ${st.sub} submitted, ${st.w-st.ap-st.sub-st.ch} draft, ${st.ch} changes requested, of ${st.n}"><i class="a" style="width:${w(st.ap)}%"></i><i class="s" style="width:${w(st.sub)}%"></i><i class="c" style="width:${w(st.ch)}%"></i><i class="d" style="width:${w(Math.max(0,st.w-st.ap-st.sub-st.ch))}%"></i></span>
+  <span class="nums"><span><b>${st.w}</b>/${st.n} started</span><span><b>${st.sub}</b> submitted</span><span><b>${st.ap}</b> approved</span></span>
+  <span class="la">${la?esc(ago(la)):'no activity yet'}</span><span class="pace ${pk}">${pl}</span>${rv?`<span class="rm">${p.id==='scml'?'':remindLink(p,st)}</span>`:''}</div>`}).join('');
+ return banner()+`<div class="sec-h"><h2>${days(new Date(PARTNER_DUE))} days to partner input · ${a.ap} of ${a.n} answers approved</h2></div>
+ <p class="intro">${pct}% of the space written, ${a.w} answers started. EU deadline in ${days(new Date(Date.UTC(2027,2,9,11,0)))} days.</p>
+ ${attention}${mineLine}
+ <h3 class="sub">Partners</h3><div class="prog${rv?' rv':''}">${prow}</div>
+ <p class="saved">“On track” compares submitted and approved answers with the time elapsed between 15 December and 31 January.${rv?' Remind opens an email in your own mail app; nothing is sent until you press Send there.':''}</p>
+ <div class="${rv?'two':'col'}"><div><h3 class="sub" style="margin-top:0">Recent activity</h3><div class="evts">${recent()}</div></div>${rv?`<div>${readiness()}</div>`:''}</div>
+ <h3 class="sub">By section</h3>
  <div class="map">${rows}</div>
  <div class="legend"><span class="chip s-draft"><i></i>Draft</span><span class="chip s-submitted"><i></i>Submitted</span><span class="chip s-changes"><i></i>Changes requested</span><span class="chip s-approved"><i></i>Approved</span><span>Block width is the field’s character limit; fill is how much is written.</span></div>
- <div class="two"><div><h3 class="sub" style="margin-top:0">Progress by organisation</h3><div class="scrollx"><table><thead><tr><th>Organisation</th><th class="n">Started</th><th class="n">Submitted</th><th class="n">Changes</th><th class="n">Approved</th></tr></thead><tbody>${prow}</tbody></table></div></div>
- <div><h3 class="sub" style="margin-top:0">How it works</h3><ol style="padding-left:20px;margin:0">
+ <details class="about"><summary>About the application: how it works and how it is scored</summary><div class="two"><div><ol style="padding-left:20px;margin:0">
  <li>Your organisation comes with your login. Your answers have a teal edge, and <a href="#mine">My tasks</a> lists them.</li><li>Start from the 2026 text or write fresh. Counters follow the EU form: characters including spaces. Aim for 90–98% of each limit.</li><li>Press <b>Submit for review</b> when an answer is ready. ESSAlcoitão approves it or asks for changes.</li><li>Comment on any answer, including other partners’.</li><li>ESSAlcoitão exports the approved text and pastes it into the EU form.</li></ol>
- <h3 class="sub">How the proposal is scored</h3><div class="scrollx"><table><thead><tr><th>Criterion</th><th class="n">Max</th><th class="n">Minimum</th></tr></thead><tbody><tr><td>Relevance</td><td class="n">25</td><td class="n">18</td></tr><tr><td>Quality of design and implementation</td><td class="n">30</td><td class="n">15</td></tr><tr><td>Quality of the partnership</td><td class="n">20</td><td class="n">10</td></tr><tr><td>Impact</td><td class="n">25</td><td class="n">13</td></tr><tr><td class="tot">Total</td><td class="n tot">100</td><td class="n tot">70</td></tr></tbody></table></div><p class="saved">Source: Erasmus+ Programme Guide 2027. Ties go to the higher Relevance score, then Impact. Each answer shows what evaluators look for.</p>
- <p class="saved">Plain text only: the EU form drops bold, headings and bullet symbols. Use short paragraphs or “1)”.</p></div></div>`}
+ </div><div><h3 class="sub" style="margin-top:0">How the proposal is scored</h3><div class="scrollx"><table><thead><tr><th>Criterion</th><th class="n">Max</th><th class="n">Minimum</th></tr></thead><tbody><tr><td>Relevance</td><td class="n">25</td><td class="n">18</td></tr><tr><td>Quality of design and implementation</td><td class="n">30</td><td class="n">15</td></tr><tr><td>Quality of the partnership</td><td class="n">20</td><td class="n">10</td></tr><tr><td>Impact</td><td class="n">25</td><td class="n">13</td></tr><tr><td class="tot">Total</td><td class="n tot">100</td><td class="n tot">70</td></tr></tbody></table></div><p class="saved">Source: Erasmus+ Programme Guide 2027. Ties go to the higher Relevance score, then Impact. Each answer shows what evaluators look for.</p>
+ <p class="saved">Plain text only: the EU form drops bold, headings and bullet symbols. Use short paragraphs or “1)”.</p></div></div></details>`}
+
 function welcome(){const own=FIELDS.filter(x=>visible(x)&&x.owner===myOrg);const by={};for(const x of own)(by[x.sec]=by[x.sec]||[]).push(x);
  const extra=sid=>sid==='org-'+myOrg?', organisation type and contact persons':/^wp\d$/.test(sid)&&WP.find(w=>w.id===sid)?.lead===myOrg&&myOrg!=='scml'?' and the activity table':'';
  const rows=Object.entries(by).map(([k,fs])=>{const s=S.find(x=>x.id===k);const st=stats(fs);return `<li><a href="#${k}">${esc(secTitle(s).replace(/:\s*$/,''))}</a>: ${fs.length} answer${fs.length>1?'s':''}${extra(k)} · ${st.ap} approved</li>`}).join('');
