@@ -422,7 +422,7 @@ function nav(v){const G=[{k:'org',test:id=>id.startsWith('org-'),label:'Partners
  const gOf=id=>G.find(g=>g.test(id));const cg=gOf(v);const top=[];const seen=new Set();
  const ownWp=()=>{const w=S.find(s=>/^wp\d$/.test(s.id)&&s.items.some(i=>i.t==='f'&&i.owner===myOrg&&myOrg!=='scml'));return w?w.id:'wp1'};
  for(const x of VIEWS){const g=gOf(x.id);if(g){if(!seen.has(g.k)){seen.add(g.k);const on=cg===g;const href=on?v:g.k==='org'?'org-'+(myOrg||'scml'):ownWp();top.push(`<a href="#${href}" class="${on?'on':''}" aria-haspopup="true" aria-expanded="${on}">${g.label} ▾</a>`)}continue}
-  if(x.id==='preview'&&!reviewer())continue;
+  if(TOOLS.has(x.id)&&!reviewer())continue;
   top.push(`<a href="#${x.id}" class="${x.id===v?'on':''}">${esc(x.title)}</a>`)}
  $('#nav').innerHTML=top.join('');
  const sub=$('#subnav');sub.hidden=!cg;const box=sub.querySelector('.scroll');
@@ -436,11 +436,12 @@ function nav(v){const G=[{k:'org',test:id=>id.startsWith('org-'),label:'Partners
    else h+=S.filter(s=>/^wp\d$/.test(s.id)).map(s=>{const fs=secF(s.id);const lead=(fs.find(f=>f.owner!=='scml')||{}).owner||'scml';const t=secTitle(s);const nm=t.replace(/^WP\d:\s*/,'');return L(s.id,`<span class="nm" title="${esc(t)}"><b>${s.id.toUpperCase()}</b> ${esc(nm)}</span><small>Lead: ${lead===myOrg?'you':esc(P.find(p=>p.id===lead)?.short||pn(lead))}</small>`,cnt(fs))}).join('');
    h+='</div>';continue}
   if(x.id==='context')h+='<div class="grp">Application form</div>';
-  if(x.id==='preview'&&!reviewer())continue;
-  if(x.id===(reviewer()?'preview':'export'))h+='<div class="grp">Tools</div>';
+  if(TOOLS.has(x.id)&&!reviewer())continue;
+  if(x.id==='preview')h+='<div class="grp">Tools</div>';
   const fs=secF(x.id);h+=L(x.id,esc(x.title),fs.length?cnt(fs):'')}
  side.innerHTML=h;side.querySelector('a.on')?.scrollIntoView({block:'nearest'})}
  $('#nav .on')?.scrollIntoView({block:'nearest',inline:'nearest'});$('#subnav .on')?.scrollIntoView({block:'nearest',inline:'nearest'})}
+const TOOLS=new Set(['preview','export']);
 const view=()=>{const h=location.hash.slice(1);return VIEWS.some(v=>v.id===h)?h:(ME&&!reviewer()?'mine':'overview')};
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 /* ---------- stats ---------- */
@@ -449,7 +450,7 @@ function stats(list){let a={n:0,w:0,sub:0,ch:0,ap:0,chars:0,lim:0};for(const x o
 /* ---------- renderers ---------- */
 let cards=new Map();
 function render(){const v=view();nav(v);cards=new Map();const el=$('#view');
- if(!ME||!ME.approved){gate(el);return}if(v==='overview')el.innerHTML=overview();else if(v==='mine')el.innerHTML=mine();else if(v==='people'){people(el)}else if(v==='preview'&&!reviewer())el.innerHTML='<div class="col"><h2>Preview</h2><p class="intro">The preview of the assembled application is for the ESSAlcoitão reviewers only.</p></div>';else{const s=S.find(x=>x.id===v);el.innerHTML=section(s);bindSection(s)}
+ if(!ME||!ME.approved){gate(el);return}if(v==='overview')el.innerHTML=overview();else if(v==='mine')el.innerHTML=mine();else if(v==='people'){people(el)}else if(TOOLS.has(v)&&!reviewer()){location.replace('#mine');return}else{const s=S.find(x=>x.id===v);el.innerHTML=section(s);bindSection(s)}
  resolveNames([...FD.values()].map(d=>d.by).concat(CM.map(c=>c.by))).then(()=>{for(const [id,c] of cards)updCard(id,c)})}
 function banner(){if(!ready)return'<div class="note">Loading the shared workspace…</div>';return''}
 /* overview: what needs doing now, who is on track, what changed, what still blocks submission */

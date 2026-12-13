@@ -57,7 +57,7 @@ The repository https://github.com/sonicant1984/restore already exists and holds 
 ## Finding your way around the site
 - **On a computer:** a sidebar on the left lists every section. **Partners** (one page per organisation, form section 4) and **Work packages** (WP1 to WP5, with the lead partner of each) are always open beneath it. Every entry shows how many of its answers are approved.
 - **On a phone:** the menu runs along the top. **Partners ▾** and **Work packages ▾** open a second row with the individual pages.
-- **Main pages:** Overview, My tasks, Context, Partners, Relevance, Partnership, Work packages, Impact, Summary, Budget, Preview (reviewers only: the whole application assembled in form order, with character-limit flags and print or save as PDF), Export, and People and account.
+- **Main pages:** Overview, My tasks, Context, Partners, Relevance, Partnership, Work packages, Impact, Summary, Budget, People and account, and for reviewers only the Tools: Preview (the whole application assembled in form order, with character-limit flags and print or save as PDF) and Export (downloads and backups).
 - **Header:** days left to the partner input date (31 January 2027) and to the EU deadline (9 March 2027, 12:00 Brussels), plus the organisation you are writing for.
 
 ## Who can do what (enforced by the database)
