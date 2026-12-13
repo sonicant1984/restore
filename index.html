@@ -142,6 +142,42 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 details>summary.saved{cursor:pointer}
 .col:has(#lf){border:1px solid var(--rule);border-radius:14px;padding:30px 28px;margin:7vh auto 0}
 .col:has(#lf) h2{font-size:22px}#lf .acts button.pri{width:100%;min-height:40px}
+/* preview: the assembled application */
+.pv-bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 14px}
+.pv-bar label{display:flex;gap:7px;align-items:center;font-size:14px;color:var(--mut)}
+.pv-bar .sp{flex:1}
+.pv-sum{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--mut);margin:0 0 22px}
+.pv-sum b{color:var(--ink);font-weight:600}.pv-sum .bad b,.pv-sum .bad{color:var(--cla)}.pv-sum .warn b,.pv-sum .warn{color:var(--amb)}
+.pv-doc{border:1px solid var(--rule);border-radius:12px;background:var(--card);padding:44px clamp(20px,5vw,64px) 56px;max-width:880px;font-size:15px;line-height:1.65}
+.pv-cover{border-bottom:1px solid var(--rule);padding-bottom:22px;margin-bottom:8px}
+.pv-cover .k{font-size:12.5px;color:var(--mut);letter-spacing:.04em;text-transform:uppercase;margin:0 0 10px}
+.pv-cover h1{font-size:26px;margin:0 0 6px}.pv-cover p{margin:0;color:var(--mut);font-size:14px}
+.pv-doc h2{font-size:20px;margin:40px 0 4px;padding-top:12px;display:flex;gap:12px;align-items:baseline}
+.pv-doc h2 a{font-size:12.5px;font-weight:500;letter-spacing:0;margin-left:auto}
+.pv-doc h3{font-size:15.5px;margin:26px 0 2px;color:var(--mut);font-weight:600}
+.pv-grp{font-size:12.5px;color:var(--mut);letter-spacing:.04em;text-transform:uppercase;margin:44px 0 -28px}
+.pv-a{margin:20px 0 0}
+.pv-q{font-weight:600;font-size:14.5px;line-height:1.45;margin:0 0 4px}
+.pv-m{font-size:12px;color:var(--faint);margin:0 0 6px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.pv-m .over{color:var(--cla);font-weight:600}.pv-m .low{color:var(--amb);font-weight:500}
+.pv-t{white-space:pre-wrap;margin:0;overflow-wrap:anywhere}
+.pv-x{margin:0;color:var(--faint);font-style:italic;font-size:14px;padding:8px 12px;border:1px dashed var(--rule2);border-radius:8px}
+.pv-a.flag-over{border-left:3px solid var(--cla);padding-left:12px;margin-left:-15px}
+.pv-dl{display:grid;grid-template-columns:minmax(140px,max-content) 1fr;gap:4px 18px;margin:12px 0 0;font-size:14.5px}
+.pv-dl dt{color:var(--mut)}.pv-dl dd{margin:0}
+.pv-doc table{font-size:13px;margin-top:10px}.pv-doc td,.pv-doc th{padding:5px 8px;border-bottom:1px solid var(--rule);vertical-align:top;text-align:left}
+.nometa .pv-m{display:none}.nometa .pv-a.flag-over{border-left:0;padding-left:0;margin-left:0}
+@media print{
+ :root{color-scheme:light}
+ @page{size:A4;margin:18mm 17mm}
+ body{background:#fff;font-size:10.5pt}
+ header.top,nav.topnav,aside.side,.toast,.pv-bar,.pv-sum,.pv-doc h2 a{display:none!important}
+ main:has(.pv-doc)>.sec-h,main:has(.pv-doc)>.intro,main:has(.pv-doc) .note{display:none}
+ .wrap{display:block!important;max-width:none!important}main{max-width:none!important;margin:0!important;padding:0!important}.col{max-width:none}
+ .pv-doc{border:0;padding:0;max-width:none;font-size:10.5pt}
+ .pv-doc h2{break-before:page;margin-top:0}.pv-grp{break-before:page;margin:0 0 6px}.pv-grp+h2{break-before:auto}.pv-q,.pv-m,.pv-doc h3,.pv-grp{break-after:avoid}
+ .pv-doc tr{break-inside:avoid}
+}
 @media(prefers-reduced-motion:no-preference){.seg i,.bar i{transition:width .4s ease}}
 /* layout: sidebar on wide screens */
 .wrap{max-width:1400px;margin:0 auto}
@@ -267,6 +303,7 @@ f('sum.obj','Objectives: What do you want to achieve by implementing the project
 f('sum.imp','Implementation: What activities are you going to implement?',500,'scml',{short:1});
 f('sum.res','Results: What project results and other outcomes do you expect your project to have?',500,'scml',{short:1});
 sec('budget','Budget','Split of the lump sum across work packages and organisations (form section 7.4). Set by the coordinator.');blk('budget');
+sec('preview','Preview','The application assembled in form order, as it will read when pasted into the EU form. Read-only and updated live. Print it or save it as PDF from here.');blk('preview');
 sec('export','Export','Download the whole draft in form order, ready to paste into the EU form.');blk('export');
 const FIELDS=S.flatMap(s=>s.items.filter(i=>i.t==='f').map(i=>({...i,sec:s.id})));
 const FBY=Object.fromEntries(FIELDS.map(x=>[x.id,x]));
@@ -342,6 +379,7 @@ function nav(v){const G=[{k:'org',test:id=>id.startsWith('org-'),label:'Partners
  const gOf=id=>G.find(g=>g.test(id));const cg=gOf(v);const top=[];const seen=new Set();
  const ownWp=()=>{const w=S.find(s=>/^wp\d$/.test(s.id)&&s.items.some(i=>i.t==='f'&&i.owner===myOrg&&myOrg!=='scml'));return w?w.id:'wp1'};
  for(const x of VIEWS){const g=gOf(x.id);if(g){if(!seen.has(g.k)){seen.add(g.k);const on=cg===g;const href=on?v:g.k==='org'?'org-'+(myOrg||'scml'):ownWp();top.push(`<a href="#${href}" class="${on?'on':''}" aria-haspopup="true" aria-expanded="${on}">${g.label} ▾</a>`)}continue}
+  if(x.id==='preview'&&!reviewer())continue;
   top.push(`<a href="#${x.id}" class="${x.id===v?'on':''}">${esc(x.title)}</a>`)}
  $('#nav').innerHTML=top.join('');
  const sub=$('#subnav');sub.hidden=!cg;const box=sub.querySelector('.scroll');
@@ -355,7 +393,8 @@ function nav(v){const G=[{k:'org',test:id=>id.startsWith('org-'),label:'Partners
    else h+=S.filter(s=>/^wp\d$/.test(s.id)).map(s=>{const fs=secF(s.id);const lead=(fs.find(f=>f.owner!=='scml')||{}).owner||'scml';const t=secTitle(s);const nm=t.replace(/^WP\d:\s*/,'');return L(s.id,`<span class="nm" title="${esc(t)}"><b>${s.id.toUpperCase()}</b> ${esc(nm)}</span><small>Lead: ${lead===myOrg?'you':esc(P.find(p=>p.id===lead)?.short||pn(lead))}</small>`,cnt(fs))}).join('');
    h+='</div>';continue}
   if(x.id==='context')h+='<div class="grp">Application form</div>';
-  if(x.id==='export')h+='<div class="grp">Tools</div>';
+  if(x.id==='preview'&&!reviewer())continue;
+  if(x.id===(reviewer()?'preview':'export'))h+='<div class="grp">Tools</div>';
   const fs=secF(x.id);h+=L(x.id,esc(x.title),fs.length?cnt(fs):'')}
  side.innerHTML=h;side.querySelector('a.on')?.scrollIntoView({block:'nearest'})}
  $('#nav .on')?.scrollIntoView({block:'nearest',inline:'nearest'});$('#subnav .on')?.scrollIntoView({block:'nearest',inline:'nearest'})}
@@ -367,7 +406,7 @@ function stats(list){let a={n:0,w:0,sub:0,ch:0,ap:0,chars:0,lim:0};for(const x o
 /* ---------- renderers ---------- */
 let cards=new Map();
 function render(){const v=view();nav(v);cards=new Map();const el=$('#view');
- if(!ME||!ME.approved){gate(el);return}if(v==='overview')el.innerHTML=overview();else if(v==='mine')el.innerHTML=mine();else if(v==='people'){people(el)}else{const s=S.find(x=>x.id===v);el.innerHTML=section(s);bindSection(s)}
+ if(!ME||!ME.approved){gate(el);return}if(v==='overview')el.innerHTML=overview();else if(v==='mine')el.innerHTML=mine();else if(v==='people'){people(el)}else if(v==='preview'&&!reviewer())el.innerHTML='<div class="col"><h2>Preview</h2><p class="intro">The preview of the assembled application is for the ESSAlcoitão reviewers only.</p></div>';else{const s=S.find(x=>x.id===v);el.innerHTML=section(s);bindSection(s)}
  resolveNames([...FD.values()].map(d=>d.by).concat(CM.map(c=>c.by))).then(()=>{for(const [id,c] of cards)updCard(id,c)})}
 function banner(){if(!ready)return'<div class="note">Loading the shared workspace…</div>';return''}
 function overview(){const a=stats(FIELDS);const pct=a.lim?Math.round(a.chars/a.lim*100):0;
@@ -462,7 +501,41 @@ const decSel=(k,label,opts,owner)=>{const v=dv(k),ed=!!db&&(reviewer()||myOrg===
 const decInp=(k,label,owner,ph='')=>{const ed=!!db&&(reviewer()||myOrg===owner);return `<label class="f">${esc(label)}<input data-k="${k}" value="${esc(dv(k))}" placeholder="${esc(ph)}" ${ed?'':'disabled'}></label>`};
 const ref26=t=>`<p class="saved">2026: ${esc(t)}</p>`;
 function bindDec(el){el.querySelectorAll('[data-k]').forEach(i=>i.addEventListener('change',()=>{const k=i.dataset.k;const v=i.type==='checkbox'?[...el.querySelectorAll(`[data-k="${k}"]:checked`)].map(x=>x.value):i.value;const doc={v,...who()};DEC.set(k,doc);write('d/'+k,()=>db.doc('d/'+k).set(doc)).then(()=>toast('Saved'))}))}
+const PV={only:false,meta:true};
 const B={
+preview(el){
+ const only=PV.only,vis=FIELDS.filter(visible);
+ let over=0,low=0,miss=0,ap=0,notap=0;
+ for(const x of vis){const d=FD.get(x.id)||{};const l=len(d.text);if(!l)miss++;else if(l>x.lim)over++;else if(!x.short&&l<x.lim*.9)low++;if(d.status==='approved')ap++;else if(l)notap++}
+ const tx=s=>esc(s||'–');
+ const dl=rows=>`<dl class="pv-dl">${rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${tx(v)}</dd>`).join('')}</dl>`;
+ const ans=x=>{const d=FD.get(x.id)||{};const l=len(d.text),st=d.status||'';const shown=l&&(!only||st==='approved');
+  const r=l/x.lim,fl=l>x.lim?'over':(!x.short&&l&&r<.9)?'low':'';
+  const m=`<p class="pv-m"><span>${esc(pn(x.owner))}</span><span class="${fl}">${fmt(l)} / ${fmt(x.lim)} characters${fl==='over'?' · '+fmt(l-x.lim)+' over the limit':fl==='low'?' · '+Math.round(r*100)+'%, below 90%':''}</span><span class="chip s-${st}"><i></i>${esc(ST[st])}</span></p>`;
+  const body=shown?`<p class="pv-t">${esc(d.text)}</p>`:`<p class="pv-x">${!l?'Not written yet':'Not approved yet'} · ${esc(pn(x.owner))}</p>`;
+  return `<div class="pv-a${fl==='over'?' flag-over':''}"><p class="pv-q">${esc(x.q)}</p>${m}${body}</div>`};
+ const block=(i,s)=>{switch(i.kind){
+  case 'decisions':return `<h3>Key decisions</h3>`+dl([['Project start date',dv('start')],['Duration',dv('dur')?dv('dur')+' months':''],['Lump sum',dv('lump')?'EUR '+fmt(dv('lump')):'']]);
+  case 'orginfo':{const p=P.find(x=>x.id===i.p);const nw=i.p==='newp';return dl([['Legal name',nw?dv('newp_legal'):p.name],['Country',nw?dv('newp_country'):p.country],['Organisation ID',nw?dv('newp_oid'):p.oid],['Role',p.role],['Type of organisation',dv('type_'+i.p)]].concat(nw&&dv('newp_third')?[['Third country not associated',dv('newp_third')]]:[]))}
+  case 'priorities':return `<h3>Priorities and topics</h3>`+dl([['Most relevant priority',dv('main')],['Additional priority 1',dv('add1')],['Additional priority 2',dv('add2')],['Topics',[dv('top1'),dv('top2'),dv('top3')].filter(Boolean).join('; ')]]);
+  case 'followup':return `<h3>Follow-up and synergies</h3>`+dl([['Follow-up of a previous Erasmus+ project',dv('fu1')],['Follow-up under another programme',dv('fu2')],['In synergy with other initiatives',dv('fu3')]]);
+  case 'levels':return `<h3>Levels of impact</h3>`+dl([['Levels',(dv('levels')||[]).join(', ')]]);
+  case 'acts':{const rows=(ACT.get(i.wp)||{}).rows||[];return rows.length?`<div class="scrollx"><table><thead><tr><th>#</th><th>Activity</th><th>Venue</th><th>Dates</th><th>Lead</th><th class="n">EUR</th></tr></thead><tbody>${rows.map((r,k)=>`<tr><td>${k+1}</td><td>${esc(r.title)}${r.results?`<br><span class="saved">${esc(r.results)}</span>`:''}</td><td>${esc(r.venue)}</td><td style="white-space:nowrap">${esc(r.start)} – ${esc(r.end)}</td><td>${esc(pn(r.lead))}</td><td class="n">${fmt(r.amount)}</td></tr>`).join('')}<tr><td></td><td colspan="4"><b>Total</b></td><td class="n"><b>${fmt(rows.reduce((a,r)=>a+(+r.amount||0),0))}</b></td></tr></tbody></table></div>`:`<p class="pv-x">No activities entered yet · ${esc(pn(i.lead))}</p>`}
+  case 'budget':{const ids=P.map(p=>p.id);const v=(w,p)=>+((BUD.get(w)||{})[p]||0);const all=WP.reduce((a,w)=>a+wpBudget(w.id),0);return `<div class="scrollx"><table><thead><tr><th>WP</th>${ids.map(p=>`<th class="n">${esc(pn(p))}</th>`).join('')}<th class="n">Total</th></tr></thead><tbody>${WP.map(w=>`<tr><td>${w.id.toUpperCase()}</td>${ids.map(p=>`<td class="n">${fmt(v(w.id,p))}</td>`).join('')}<td class="n">${fmt(wpBudget(w.id))}</td></tr>`).join('')}<tr><td><b>Total</b></td>${ids.map(p=>`<td class="n"><b>${fmt(WP.reduce((a,w)=>a+v(w.id,p),0))}</b></td>`).join('')}<td class="n"><b>${fmt(all)}</b></td></tr></tbody></table></div>`}
+  default:return ''}};
+ let doc='',grp='';
+ for(const s of S){if(s.id==='preview'||s.id==='export')continue;
+  const g=s.id.startsWith('org-')?'Participating organisations':/^wp[2-9]$/.test(s.id)?'Work packages':'';
+  if(g&&g!==grp)doc+=`<p class="pv-grp">${g}</p>`;grp=g;
+  doc+=`<h2>${esc(secTitle(s))}<a href="#${s.id}">Open section</a></h2>`;
+  for(const i of s.items)doc+=i.t==='h'?`<h3>${esc(i.text)}</h3>`:i.t==='f'?(visible(i)?ans(i):''):block(i,s)}
+ const title=(FD.get('ctx.title')||{}).text,acr=(FD.get('ctx.acr')||{}).text;
+ el.innerHTML=`<div class="pv-bar"><label>Show<select id="pvinc"><option value="all">All written answers</option><option value="approved" ${only?'selected':''}>Approved answers only</option></select></label><label><input type="checkbox" id="pvmeta" ${PV.meta?'checked':''}> Status and character counts</label><span class="sp"></span><button class="pri" id="pvprint">Print or save as PDF</button></div>
+ <div class="pv-sum"><span><b>${vis.length}</b> answers</span><span><b>${ap}</b> approved</span>${notap?`<span><b>${notap}</b> written, not yet approved</span>`:''}<span class="${miss?'warn':''}"><b>${miss}</b> not written</span><span class="${over?'bad':''}"><b>${over}</b> over the limit</span><span class="${low?'warn':''}"><b>${low}</b> below 90% of the limit</span><span>Word and Markdown downloads are under <a href="#export">Export</a>.</span></div>
+ <article class="pv-doc${PV.meta?'':' nometa'}"><div class="pv-cover"><p class="k">Erasmus+ · KA220-HED Cooperation partnerships in higher education · Call 2027</p><h1>${esc(title||'ReSTORE')}</h1><p>${acr?esc(acr)+' · ':''}Applicant: ${esc(P[0].name)} · Draft preview of ${new Date().toLocaleString('en-GB',{dateStyle:'long',timeStyle:'short'})}${only?' · approved answers only':''}</p></div>${doc}</article>`;
+ el.querySelector('#pvinc').onchange=e=>{PV.only=e.target.value==='approved';e.target.blur();B.preview(el)};
+ el.querySelector('#pvmeta').onchange=e=>{PV.meta=e.target.checked;el.querySelector('.pv-doc').classList.toggle('nometa',!PV.meta)};
+ el.querySelector('#pvprint').onclick=()=>print()},
 decisions(el){const months=[...Array(25)].map((_,i)=>String(12+i));el.innerHTML=`<div class="card"><p class="q">Key decisions</p><div class="grid2">${decInp('start','Project start date','scml','01/09/2027')}${decSel('dur','Project duration (months)',months,'scml')}${decSel('lump','Project lump sum (EUR)',['120000','250000','400000'],'scml')}</div>${ref26(`start ${REF.dec.start}, ${REF.dec.dur} months, EUR ${fmt(REF.dec.lump)}. Form language: English. National Agency PT01.`)}</div>`;bindDec(el)},
 orginfo(el,p){const P0=P.find(x=>x.id===p);el.innerHTML=`<div class="card ${p===myOrg?'mine':''}"><p class="q">Organisation</p>${p==='newp'?`<div class="grid2">${decInp('newp_name','Short name','newp')}${decInp('newp_legal','Legal name','newp')}${decInp('newp_country','Country','newp')}${decInp('newp_oid','Organisation ID (OID)','newp','E1234567X')}${decSel('newp_third','From a third country not associated to the Programme?',['No','Yes'],'newp')}</div><p class="saved">If “Yes”, an extra question about its essential added value appears under Partnership.</p>`:`<p>${esc(P0.name)} · ${esc(P0.country)} · OID ${esc(P0.oid)}</p>`}<div class="grid2" style="margin-top:10px">${decSel('type_'+p,'Type of organisation',REF.opts.orgtypes,p)}</div>${p!=='newp'?ref26('Higher education institution (tertiary level)'):''}</div>`;bindDec(el)},
 contacts(el,p){const d=CT.get(p)||{};const ed=!!db&&(reviewer()||myOrg===p);const F=['Title','Position','First name','Last name','Email','Telephone'];
