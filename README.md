@@ -69,6 +69,12 @@ The repository https://github.com/sonicant1984/restore already exists and holds 
 - **Submitting:** partners can submit an answer, but cannot approve it.
 - **Reviewers (SCML):** edit and approve everything, set the budget and decisions, and manage people.
 
+## Keeping the workspace safe
+- **Backups:** the free Supabase plan keeps none. Reviewers find **Download backup (.json)** under **Export**. Do it weekly and keep the file in the Website folder on your PC, never in this public repository. **Restore from a backup** on the same page puts the saved records back.
+- **Staying awake:** a free Supabase project pauses after 7 days without use. The GitHub Action *Keep Supabase awake* calls the database twice a week. GitHub switches scheduled Actions off after 60 days without commits; re-enable it under **Actions** if that happens.
+- **Unsaved text:** if a save fails, the page keeps trying, keeps the text in the browser and warns before the tab closes. On the next visit it offers to restore any text that never reached the workspace.
+- **After updating `setup.sql`:** run the whole file again in the SQL Editor. It is safe to re-run and keeps all data.
+
 ## Not in this version
 - **"Improve with Claude":** this button needs an Anthropic API key held on a server. It could be added later as a Supabase Edge Function.
 - **"Forgot password" emails:** these need your own email sender, for example a free Brevo account under **Authentication → Emails → SMTP**. Until then, the coordinator sets new passwords in Supabase.
