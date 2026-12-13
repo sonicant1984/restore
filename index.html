@@ -140,7 +140,13 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .modal h2{font-size:22px;margin-bottom:10px}
 .pick{display:grid;gap:8px;margin:16px 0}.pick button{text-align:left;padding:12px 14px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:30;box-shadow:0 8px 24px #0003}
-.crit{font-size:13px;margin:0 0 12px;color:var(--mut)}.crit summary{cursor:pointer;color:var(--teal);font-weight:500;}.crit p{margin:6px 0 0;color:var(--ink);max-width:70ch;font-size:14px}
+.crit{font-size:13px;margin:0 0 12px;color:var(--mut)}.crit summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;color:var(--mut)}.crit summary>span{color:var(--teal);font-weight:500}.crit summary small{font-size:12.5px;color:var(--mut)}
+.crit .gk{font-style:normal;font-size:12px;font-weight:500;color:var(--amb);background:var(--soft);border-radius:999px;padding:1px 8px;margin-left:auto;font-variant-numeric:tabular-nums}.crit .gk.ok{color:var(--teal);background:var(--tealbg)}
+.crit .gd{margin:8px 0 4px;padding:12px 16px 10px;background:var(--shell);border:1px solid var(--rule);border-radius:8px;max-width:76ch}
+.crit h5{margin:12px 0 4px;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}.crit h5:first-child{margin-top:0}
+.crit p,.crit li{color:var(--ink);font-size:14px;line-height:1.5}.crit p{margin:0}.crit ul{margin:0;padding-left:18px}.crit li{margin:2px 0}
+.crit ul.auto,.crit ul.man{list-style:none;padding:0}.crit .auto li{display:flex;gap:8px}.crit .auto li.ok{color:var(--mut)}.crit .auto li.ok span:first-child{color:var(--teal)}.crit .auto li.no span:first-child{color:var(--amb);font-weight:700}.crit .auto li span:first-child{width:14px;flex:none;text-align:center}
+.crit .man label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}.crit .man input{margin:4px 0 0;flex:none;width:14px;height:14px}.crit .man input:checked+span{color:var(--mut)}.crit .gd>.saved{margin:8px 0 0;font-size:12px}
 .ai{white-space:pre-wrap;background:var(--tealbg);border-radius:8px;padding:12px 14px;font-size:14.5px}
 details>summary.saved{cursor:pointer}
 .col:has(#lf){border:1px solid var(--rule);border-radius:14px;padding:30px 28px;margin:7vh auto 0}
@@ -380,6 +386,71 @@ const TIPS={
 'imp.expl':['imp','Results can be used outside the partnership during and after the project, at local, regional, national or European level.'],
 'sum.':['sum','About 75 words. Plain, concrete and consistent with the objectives, activities and results in the rest of the form.']};
 const tipFor=id=>{const k=Object.keys(TIPS).find(k=>id===k||id.startsWith(k)||(k.startsWith('.')&&id.endsWith(k)&&/^wp[2-9]/.test(id))||(k.startsWith('org.')&&id.startsWith('org.')&&id.endsWith(k.slice(3))));return k?TIPS[k]:null};
+/* evaluator good practice (g) and self-check items (c) per question; same keys and matching as TIPS */
+const GUIDE={
+'ctx.title':{g:['Evaluators read the title and summary first, so they frame the whole assessment.'],c:['Says what the project does and for whom','Uses the same title and acronym as the rest of the form']},
+'org.present':{g:['Lead with what makes the organisation relevant to rehabilitation in emergencies, not with its general history.','Give numbers: students, staff, programmes, years of activity.'],c:['States the type of organisation and its higher education role','Gives approximate numbers of staff and learners','Links at least one area of activity directly to ReSTORE','Reads as a factual profile, not marketing text']},
+'org.exp':{g:['Name the key staff, their role in ReSTORE and the proof of their expertise.','Evaluators check that the team can deliver every work package this organisation leads or contributes to.'],c:['Names key staff and the role each will have in the project','Gives concrete evidence: past projects, courses, publications, field deployments','Covers the expertise needed for the work packages this organisation leads','Mentions experience of international or Erasmus+ cooperation']},
+'org.past':{g:['Show how past projects prepared you. Being a newcomer is also valued by the criteria, so say so if it applies.'],c:['Names relevant past EU projects and what they produced','Explains the lessons or results ReSTORE builds on','If new to Erasmus+, says so and how the partnership will support you']},
+'rel.prio':{g:['Take each selected priority by name, in its own short paragraph.','Show how specific activities and results serve each priority, not only that the topic is related.'],c:['Names the main and both additional priorities exactly as selected','Links each priority to specific activities or results','Shows how inclusion and diversity is built in (this makes the proposal “highly relevant”)','Explains the effect on higher education']},
+'rel.motiv':{g:['Open with the problem and the evidence, then explain why Erasmus+ and this consortium are needed now.','This is a resubmission: make the case stronger than in 2026, with fresher data.'],c:['States the problem with recent evidence or figures, with sources','Explains why it should be funded now, and by Erasmus+','Connects to shared EU values such as human dignity and non-discrimination','Avoids statements that could fit any project']},
+'rel.obj':{g:['Evaluators look for a few specific, measurable objectives, each tied to a need and to a result.','Number the objectives so the work packages can refer back to them.'],c:['Lists a small number of numbered objectives','Each objective is specific, measurable and realistic','Names the concrete results for each objective','Links each objective to a selected priority','Uses the same objectives as the work package sections']},
+'rel.innov':{g:['Compare with what already exists: what is new for the field, the partners or the target groups.','Innovation can be in content, method or the way partners cooperate; say which.'],c:['Says what already exists and what gap remains','Explains what is new in content, method or approach','Backs each claim of innovation with a comparison']},
+'rel.syn':{g:['Complementarity with initiatives the partners already run is a separate criterion; this is a good place to cover it.'],c:['Names the other fields or sectors involved and how they connect','Names existing initiatives of the partners that ReSTORE complements','Explains the impact on higher education specifically']},
+'rel.eu':{g:['Explain what the transnational mix adds that one country could not: different disaster contexts, curricula and health systems.'],c:['Explains why the results need several countries','Names what each country’s context brings','Describes use of the results at EU level']},
+'need.':{g:['A genuine needs analysis is based on evidence. Evaluators mark down needs that read as assumptions.']},
+'need.needs':{c:['Describes the needs with evidence (data, studies, surveys) and sources','Separates the needs of the organisations from those of the target groups','Each need connects to an objective']},
+'need.target':{c:['Names concrete target groups, with approximate numbers','Separates direct participants from wider beneficiaries','Explains how each partner already works with these groups','Includes people with fewer opportunities where relevant']},
+'need.ident':{c:['Names the methods used: survey, focus groups, literature review, stakeholder input','Says when it was done and with whom','Cites findings that show the needs are real']},
+'need.address':{c:['Links each need to an activity or result','Shows the approach is realistic within the budget and duration']},
+'part.form':{g:['Explain why each partner is in and what would be missing without them.','Show the mix: experienced and less experienced organisations, different national contexts.'],c:['Explains how and why the partners came together','States the specific added value of each partner','Mentions newcomers or less experienced organisations, if any','Describes the new partner and what it adds','Describes any associated partners and their role']},
+'part.tasks':{g:['A short line per work package (lead, contributors, main tasks) reads well in plain text.'],c:['Every partner leads or has a clear role in at least one work package','Tasks match each partner’s expertise','The budget split is consistent with the tasks','No partner looks passive']},
+'part.coord':{c:['Names tools and frequency: meetings, online platform, reporting','Describes how decisions are taken and conflicts resolved','Covers communication with external stakeholders','Names who is responsible for coordination']},
+'part.third':{c:['States the essential added value only this organisation brings','Shows the organisation is from an eligible region','Explains why a partner from an EU or associated country could not provide it']},
+'wp1.monitor':{g:['Concrete beats general: who, what, when and how often.'],c:['Names the people or bodies responsible, such as a steering group or quality lead','Gives the timing and frequency of monitoring','Lists the monitoring tools: indicators, surveys, reports','Says what happens when something goes off track']},
+'wp1.budget':{c:['Describes budget control and who approves spending','Describes time management: milestones, timeline, regular reviews','Keeps project management within 20% of the grant']},
+'wp1.risk':{g:['List specific risks, each with its likelihood and a mitigation.'],c:['Names risks specific to ReSTORE, such as a partner leaving or low participant recruitment','Gives a mitigation for each risk','Says who monitors risks and how often']},
+'wp1.incl':{c:['Names the barriers participants may face','Describes concrete measures: accessibility, costs, online options','Refers to the Erasmus+ Inclusion and Diversity Strategy']},
+'wp1.digital':{c:['Names the digital tools and what each is used for','Explains how they complement the physical activities','Mentions Erasmus+ tools where relevant, such as Europass or the Project Results Platform']},
+'wp1.green':{c:['Gives concrete green practices: travel choices, digital materials, venues','Covers the different phases of the project','Says how the practices will be followed up']},
+'wp1.civic':{c:['Explains how participants take part in civic and community life through the project','Links to shared EU values and the main priority']},
+'.title':{c:['Short, and describes the work package’s outcome']},
+'.obj':{c:['Lists specific objectives for this work package','Links each to a numbered general objective of the project']},
+'.res':{g:['Results here are what the final report will be checked against, so promise only what you will deliver.'],c:['Lists concrete deliverables that can be checked at the final report','Gives format, language and access for each result']},
+'.qual':{g:['Qualitative indicators describe quality: satisfaction, expert validation, relevance for users.'],c:['Says how and by whom each indicator is measured','Each indicator links to an objective of this work package','Includes a target or threshold where possible']},
+'.quant':{c:['Gives numbers with targets, such as participants trained or modules produced','The numbers are realistic and match the activities and participants described elsewhere','Says how and when each is measured']},
+'.tasks':{c:['Names every partner and its task in this work package','Shows the lead’s coordinating role','Tasks match the budget split']},
+'.cost':{g:['Evaluators check that the amount is in proportion to the activities, so explain how you estimated it.'],c:['Explains the estimate: staff days, travel, events, materials','Shows why it is cost-effective, such as reuse of existing material or online steps','Matches the amounts in the activities table','Mentions any subcontracting and its amount']},
+'.content':{c:['Describes each activity concretely: what, where, when, who','Covers preparation, implementation and sharing of results']},
+'.help':{c:['Links each activity to a specific objective of this work package']},
+'.expres':{c:['The results are concrete and can be checked','Consistent with the work package results above']},
+'.part':{c:['Gives the number and profile of participants','Describes selection, practical arrangements and support','Describes recognition of learning, such as ECTS, Europass or certificates']},
+'imp.assess':{c:['Links the assessment to the objectives and indicators','Names methods and timing: baseline, mid-term, final','Covers participants, partner organisations and wider communities']},
+'imp.sust':{c:['Gives concrete steps to build the results into curricula and regular work','Says who maintains the results after the project, and with what resources','Names activities that continue after the grant']},
+'imp.diss':{g:['A good plan names audiences, channels, timing and the partner responsible for each.'],c:['Names target audiences inside and outside the partnership','Lists channels and events, with timing','Commits to acknowledging EU funding publicly','Makes materials freely available under open licences','Mentions the Erasmus+ Project Results Platform']},
+'imp.expl':{c:['Covers each selected impact level','Gives a concrete example of use at each level','Names who outside the partnership will use the results']},
+'sum.':{c:['About 75 words, in plain language','Consistent with the objectives, activities and results elsewhere','Explains any acronym']}};
+const keyFor=(M,id)=>{const ks=Object.keys(M);return ks.find(k=>id===k)||ks.find(k=>id.startsWith(k)&&!k.startsWith('.'))||ks.find(k=>(k.startsWith('.')&&id.endsWith(k)&&/^wp[2-9]/.test(id))||(k.startsWith('org.')&&id.startsWith('org.')&&id.endsWith(k.slice(3))))};
+/* automatic checks run on the text itself */
+const autoChecks=(x,t)=>{const l=len(t),r=l/x.lim,a=[];
+ if(!x.short)a.push([r>=.9&&r<=1,r>1?'Over the character limit':r>=.9?'Uses 90–100% of the limit':'Uses 90–100% of the limit (now '+Math.round(r*100)+'%)']);else a.push([l>0&&r<=1,r>1?'Over the character limit':'Within the character limit']);
+ if(REF.f[x.id])a.push([t.trim()!==REF.f[x.id].trim(),'Improved on the 2026 text (this is a resubmission)']);
+ a.push([!/University of Jordan/i.test(t),'Does not name the University of Jordan, which has left the partnership']);
+ a.push([!/\[TO CONFIRM|\bTBD\b|\bXX+\b|\?\?/i.test(t),'No placeholders left (TO CONFIRM, TBD, XX)']);return l?a:a.map(([,s])=>[false,s])};
+const CK='restore:chk:';const ckGet=id=>{try{return JSON.parse(localStorage.getItem(CK+(uid||'')+':'+id)||'[]')}catch(e){return[]}};
+const ckSet=(id,v)=>{try{v.length?localStorage.setItem(CK+(uid||'')+':'+id,JSON.stringify(v)):localStorage.removeItem(CK+(uid||'')+':'+id)}catch(e){}};
+const guideOf=id=>{const t=tipFor(id),g=GUIDE[keyFor(GUIDE,id)]||{},g2=/^need\./.test(id)?GUIDE['need.']:null;return{t,g:[...(g2?.g||[]),...(g.g||[])],c:g.c||[]}};
+function guideHTML(x){const G=guideOf(x.id);if(!G.t&&!G.c.length)return'';const ed=canWrite(x.id);
+ return `<details class="crit"><summary><span>Guidance and self-check</span>${G.t?`<small>${esc(CR[G.t[0]])}</small>`:''}<em class="gk"></em></summary><div class="gd">
+ ${G.t?`<h5>What evaluators look for</h5><p>${esc(G.t[1])}</p>`:''}
+ ${G.g.length?`<h5>Good practice</h5><ul>${G.g.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}
+ <h5>Self-check before you submit</h5><ul class="auto"></ul>
+ ${G.c.length?`<ul class="man">${G.c.map((s,i)=>`<li><label><input type="checkbox" data-ck="${i}" ${ed?'':'disabled'}><span>${esc(s)}</span></label></li>`).join('')}</ul><p class="saved">Ticks are a personal aid, kept in this browser only. The checks above the boxes update as you type.</p>`:''}</div></details>`}
+function updGuide(c,x){const d=c.querySelector('.crit');if(!d)return;const t=c.querySelector('textarea').value;const a=autoChecks(x,t);const G=guideOf(x.id);const ticks=ckGet(x.id);
+ const u=d.querySelector('.auto');if(u)u.innerHTML=a.map(([ok,s])=>`<li class="${ok?'ok':'no'}"><span aria-hidden="true">${ok?'✓':'•'}</span><span>${esc(s)}</span></li>`).join('');
+ d.querySelectorAll('[data-ck]').forEach(b=>b.checked=ticks.includes(+b.dataset.ck));
+ const done=a.filter(z=>z[0]).length+G.c.filter((_,i)=>ticks.includes(i)).length,all=a.length+G.c.length;
+ const k=d.querySelector('.gk');k.textContent=`${done}/${all} checks`;k.className='gk'+(done===all?' ok':'');return{done,all}}
 /* ---------- state ---------- */
 let db=null,user=null,dl=null,ai=null,uid=null,owner=false,ready=false;
 const FD=new Map(),DEC=new Map(),ACT=new Map(),BUD=new Map(),CT=new Map();let CM=[];
@@ -538,7 +609,7 @@ function cardHTML(x){const ref=REF.f[x.id];const d=FD.get(x.id)||{};const ed=can
  return `<div class="card ${x.owner===myOrg?'mine':''}" id="c-${sid(x.id)}" data-f="${x.id}">
  <p class="q">${esc(x.q)}</p>
  <div class="meta"><span>Max ${fmt(x.lim)} characters${x.limNote?' ('+esc(x.limNote)+')':''}</span><span>Written by ${esc(pn(x.owner))}</span><span class="chip st"></span></div>
- ${(t=>t?`<details class="crit"><summary>What evaluators look for · ${esc(CR[t[0]])}</summary><p>${esc(t[1])}</p></details>`:'')(tipFor(x.id))}
+ ${guideHTML(x)}
  <textarea class="${x.short?'short':''}" id="t-${sid(x.id)}" aria-label="${esc(x.q.slice(0,80))}" ${ed?'':'readonly'} placeholder="${ed?'Write here, or start from the 2026 text below.':'Not written yet.'}">${esc(d.text||'')}</textarea>
  <div class="cnt"><b class="cn"></b><span class="bar"><i></i></span><span class="pc"></span></div>
  <div class="acts"><span class="saved sv"></span><span class="sp"></span>
@@ -555,13 +626,14 @@ function updCard(id,c){const x=FBY[id];const d=FD.get(id)||{};const ta=c.querySe
  if(ed&&(mineF||reviewer())&&has&&(s===''||s==='draft'||s==='changes'))h+='<button class="pri" data-a="submit">Submit for review</button>';
  if(db&&reviewer()&&has&&s!=='approved')h+=' <button data-a="approve">Approve</button>';
  if(db&&reviewer()&&(s==='submitted'||s==='approved'))h+=' <button data-a="changes">Request changes</button>';
- c.querySelector('.wf').innerHTML=h;if(c._panel==='cm')panel(c,'cm',true)}
+ c.querySelector('.wf').innerHTML=h;updGuide(c,x);if(c._panel==='cm')panel(c,'cm',true)}
 function cnt(c,x){const l=len(c.querySelector('textarea').value);const r=l/x.lim;const k=c.querySelector('.cnt');k.className='cnt'+(r>1?' over':r>=.9?' ok':'');k.querySelector('.cn').textContent=fmt(l)+' / '+fmt(x.lim);k.querySelector('i').style.width=Math.min(100,r*100)+'%';k.querySelector('.pc').textContent=r>1?fmt(l-x.lim)+' over the limit':Math.round(r*100)+'%'}
 function bindSection(s){for(const c of document.querySelectorAll('.card[data-f]')){const id=c.dataset.f;cards.set(id,c);c._loadAt=Date.now();const ta=c.querySelector('textarea');let tm;
   const auto=()=>{ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight+4,window.innerHeight*.7)+'px'};auto();
-  ta.addEventListener('input',()=>{c._dirty=true;c._rev=(c._rev||0)+1;lsSet(id,{text:ta.value,at:Date.now()});cnt(c,FBY[id]);auto();if(!PEND.has(id))c.querySelector('.sv').textContent='Unsaved changes…';clearTimeout(tm);tm=setTimeout(()=>saveText(id,c),1500)});
+  ta.addEventListener('input',()=>{c._dirty=true;c._rev=(c._rev||0)+1;lsSet(id,{text:ta.value,at:Date.now()});cnt(c,FBY[id]);updGuide(c,FBY[id]);auto();if(!PEND.has(id))c.querySelector('.sv').textContent='Unsaved changes…';clearTimeout(tm);tm=setTimeout(()=>saveText(id,c),1500)});
   ta.addEventListener('blur',()=>{if(c._dirty){clearTimeout(tm);saveText(id,c)}});
   c.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b)act(id,c,b.dataset.a,b)});
+  c.addEventListener('change',e=>{const b=e.target.closest('[data-ck]');if(!b)return;const v=ckGet(id).filter(i=>i!==+b.dataset.ck);if(b.checked)v.push(+b.dataset.ck);ckSet(id,v);updGuide(c,FBY[id])});
   const pe=PEND.get(id);if(pe){ta.value=pe.text;c._dirty=true;auto()}
   updCard(id,c);if(pe)c.querySelector('.sv').textContent=pe.msg||'Saving…';else checkLocal(id,c)}
  for(const b of document.querySelectorAll('[data-b]'))B[b.dataset.b]?.(b,b.dataset.p,b.dataset.wp);
@@ -589,6 +661,7 @@ async function setStatus(id,c,status){const ta=c.querySelector('textarea');if(c.
  try{await write('f/'+sid(id),()=>db.doc('f/'+sid(id)).set(doc))}catch(e){FD.set(id,d);updCard(id,c);return}hist(id,ta.value,status,ST[status]);updCard(id,c);toast(ST[status])}
 function act(id,c,a,b){const x=FBY[id];const ta=c.querySelector('textarea');
  if(a==='copy'){navigator.clipboard.writeText(ta.value).then(()=>toast('Copied. Paste it into the EU form.'),()=>{ta.select();toast('Press Ctrl+C to copy.')});return}
+ if(a==='submit'&&!reviewer()&&!b.dataset.sure){const r=updGuide(c,x);if(r&&r.done<r.all){b.dataset.sure=1;b.textContent=`${r.done} of ${r.all} checks done. Submit anyway?`;const d=c.querySelector('.crit');if(d)d.open=true;return}}
  if(a==='submit')return setStatus(id,c,'submitted');if(a==='approve')return setStatus(id,c,'approved');if(a==='changes'){panel(c,'cm');c.querySelector('.cmf input')?.focus();return setStatus(id,c,'changes')}
  if(a==='use2026'){if(ta.value&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Replace your text? Press again';return}ta.value=REF.f[id];c._dirty=true;c._rev=(c._rev||0)+1;cnt(c,x);saveText(id,c);hist(id,ta.value,'draft','Started from the 2026 text');panel(c,null);return}
  if(a==='aiuse'){ta.value=c._ai;c._dirty=true;c._rev=(c._rev||0)+1;cnt(c,x);saveText(id,c);hist(id,ta.value,'draft','Applied a Claude suggestion');panel(c,null);return}
