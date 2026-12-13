@@ -63,7 +63,7 @@ create or replace function public.can_write(c text, k text, d jsonb, strict bool
 language sql stable security definer set search_path = public as $$
   select is_reviewer() or (is_member() and case c
     when 'f' then field_owner(d->>'fid') = me_org()
-                  and (not strict or coalesce(d->>'status','') in ('', 'draft', 'submitted'))
+                  and (not strict or coalesce(d->>'status','') in ('', 'draft', 'submitted', 'changes'))
     when 'c' then true
     when 'h' then true
     when 'd' then (k like 'newp\_%' and me_org() = 'newp') or k = 'type_' || me_org()
@@ -110,6 +110,11 @@ grant select, update on public.members to authenticated;
 do $$ begin
   alter publication supabase_realtime add table public.kv;
 exception when duplicate_object then null; end $$;
+
+-- Keeps the free Supabase project awake: a scheduled GitHub Action calls this every few days.
+create or replace function public.ping() returns int language sql stable as $$ select 1 $$;
+revoke execute on function public.ping() from public;
+grant execute on function public.ping() to anon, authenticated;
 
 -- First reviewer: replace the email with yours and run once (before or after creating your login).
 -- insert into public.invites (email, name, org, role) values ('your.email@essa.scml.pt', 'Your Name', 'scml', 'reviewer');
